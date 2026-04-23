@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeXP MAX</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 420px;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #22c55e;
+}
+
+.card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.xp-bar {
+  background: #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 20px;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #8b5cf6);
+  width: 0%;
+  transition: 0.3s;
+}
+
+button {
+  background: #22c55e;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🎮 LifeXP MAX</h1>
+
+<div class="card">
+<p>Level: <span id="level"></span></p>
+<p>XP: <span id="xp"></span> / <span id="xpMax"></span></p>
+
+<div class="xp-bar">
+<div class="xp-fill" id="xpFill"></div>
+</div>
+</div>
+
+<div class="card">
+<button onclick="gainXP(50)">📚 Study</button>
+<button onclick="gainXP(30)">🏃 Exercise</button>
+<button onclick="gainXP(40)">📵 Focus</button>
+</div>
+
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("lifexpMAX")) || {
+xp: 0,
+level: 1,
+xpMax: 100
+};
+
+function save(){
+localStorage.setItem("lifexpMAX", JSON.stringify(data));
+}
+
+function updateUI(){
+document.getElementById("xp").innerText = data.xp;
+document.getElementById("level").innerText = data.level;
+document.getElementById("xpMax").innerText = data.xpMax;
+document.getElementById("xpFill").style.width =
+(data.xp/data.xpMax*100)+"%";
+}
+
+function gainXP(amount){
+data.xp += amount;
+if(data.xp >= data.xpMax){
+data.xp -= data.xpMax;
+data.level++;
+data.xpMax = Math.floor(data.xpMax*1.3);
+alert("LEVEL UP!");
+}
+save();
+updateUI();
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
